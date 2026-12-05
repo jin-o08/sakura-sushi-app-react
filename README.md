@@ -1,16 +1,15 @@
-# React + Vite
+React + Vite
+Este modelo oferece uma configuração mínima para fazer o React funcionar no Vite com HMR e algumas regras do Oxlint.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-Currently, two official plugins are available:
+Atualmente, há dois plug-ins oficiais disponíveis:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
+@vitejs/plugin-react usa o Oxc
+@vitejs/plugin-react-swc usa o SWC
+Compilador do React
+O compilador do React não está habilitado neste modelo devido ao seu impacto no desempenho de desenvolvimento e compilação. Para adicioná-lo, consulte esta documentação.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Ampliando a configuração do Oxlint
+Se você estiver desenvolvendo um aplicativo de produção, recomendamos usar o TypeScript com regras de linting sensíveis a tipos habilitadas. Confira o modelo TS para obter informações sobre como integrar o TypeScript e as regras relacionadas ao TypeScript do Oxlint em seu projeto.
