@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import './App.css'
+import { DEMO } from './demo.js'
 
 const WHATSAPP = '5500000000000'
 const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
 const TOKEN_KEY = 'sakura_admin_token'
+const SEM_API = !API_BASE && typeof window !== 'undefined' && !['localhost','127.0.0.1'].includes(window.location.hostname)
 
 const especialidades = [
   [
@@ -515,7 +517,7 @@ function PainelAdmin({ onVoltar }) {
           {erroAuth && (
             <div className="sakura-alert sakura-alert-erro">{erroAuth}</div>
           )}
-          <form className="modal-form" onSubmit={handleLogin}>
+          {SEM_API && <div className="sakura-alert sakura-alert-erro">Modo demonstração: requer a API ativa.</div>}<form className="modal-form" onSubmit={handleLogin}>
             <label>
               E-mail
               <input
@@ -1108,8 +1110,8 @@ export default function App() {
   const [menuAberto, setMenuAberto] = useState(false)
   const [lightbox, setLightbox] = useState(null)
 
-  const [categorias, setCategorias] = useState([])
-  const [carregandoCardapio, setCarregandoCardapio] = useState(true)
+  const [categorias, setCategorias] = useState(() => SEM_API ? DEMO : [])
+  const [carregandoCardapio, setCarregandoCardapio] = useState(() => !SEM_API)
   const [erroCardapio, setErroCardapio] = useState('')
 
   const [carrinho, setCarrinho] = useState([])
@@ -1147,7 +1149,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (emAdmin) return undefined
+    if (emAdmin || SEM_API) return undefined
     let ativo = true
     apiReq('/api/cardapio')
       .then((dados) => {
@@ -1240,7 +1242,8 @@ export default function App() {
       if (reservaForm.observacoes.trim()) {
         payload.observacoes = reservaForm.observacoes.trim()
       }
-      const dados = await apiReq('/api/reservas', {
+      if (SEM_API) { setReservaConfirmada({ id: 'DEMO-' + String(Date.now()).slice(-4), status: 'demonstracao' }); return }
+    const dados = await apiReq('/api/reservas', {
         method: 'POST',
         body: payload,
       })
@@ -1279,7 +1282,8 @@ export default function App() {
         payload.observacoes = checkout.observacoes.trim()
       }
 
-      const dados = await apiReq('/api/pedidos', {
+      if (SEM_API) { const t = ['Pedido (demo):', cliente.nome, cliente.telefone, payload.tipo, payload.endereco || '', payload.observacoes || '', ...carrinho.map(i => i.quantidade + 'x ' + i.nome), 'Total: ' + formatarPreco(totalCentimos)].filter(Boolean).join(String.fromCharCode(10)); setPedidoConfirmado({ codigo: 'DEMO-' + String(Date.now()).slice(-5), totalCentimos, resumoWhatsApp: t }); setCarrinho([]); return }
+    const dados = await apiReq('/api/pedidos', {
         method: 'POST',
         body: payload,
       })
@@ -1454,7 +1458,7 @@ export default function App() {
               Escolha seus pratos favoritos e finalize o pedido com envio direto
               pelo WhatsApp.
             </p>
-            <div className="cardapio-topo-acao">
+            {SEM_API && <p className="admin-muted">Modo demonstração.</p>}<div className="cardapio-topo-acao">
               <button
                 type="button"
                 className="btn btn-outline btn-sm"
